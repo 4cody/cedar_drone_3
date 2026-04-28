@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Account — Apex Drones</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@800&family=DM+Sans:wght@300;400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <header>
+    <a href="./home.html" class="logo">Cedar DRONE</a>
+    <nav>
+      <a href="./home.html">Shop</a>
+      <a href="./services.html">Servcices</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section class="login-section" style="min-height: 100vh; justify-content: center;" aria-label="Create account">
+    <h2>Create Account</h2>
+    <div class="login-form">
+      <input type="text"     placeholder="First name"       autocomplete="given-name" />
+      <input type="text"     placeholder="Last name"        autocomplete="family-name" />
+      <input type="email"    placeholder="Email address"    autocomplete="email" />
+      <input type="password" placeholder="Password"         autocomplete="new-password" />
+      <input type="password" placeholder="Confirm password" autocomplete="new-password" />
+      <button type="button">Create Account</button>
+      <p class="form-note">Already have an account? <a href="home.html">Sign in</a></p>
+    </div>
+  </section>
+
+  <script>
+    document.querySelector("button").addEventListener("click", () => {
+      const [first, last, email, pass, confirm] = document.querySelectorAll("input");
+      let valid = true;
+
+      document.querySelectorAll("input").forEach(input => {
+        input.style.borderColor = input.value.trim() ? "" : "red";
+        if (!input.value.trim()) valid = false;
+      });
+
+      if (pass.value !== confirm.value) {
+        confirm.style.borderColor = "red";
+        valid = false;
+      }
+
+      if (!email.value.includes("@")) {
+        email.style.borderColor = "red";
+        valid = false;
+      }
+
+      if (valid) alert("Account created!");
+    });
+  </script>
+
+</body>
+</html>

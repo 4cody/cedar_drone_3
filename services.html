@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Account — Apex Drones</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@800&family=DM+Sans:wght@300;400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <header>
+    <a href="./home.html" class="logo">Cedar DRONE</a>
+    <nav>
+      <a href="./home.html">Shop</a>
+      <a href="#services">Servcices</a>
+      <a href="./contact.html">Contact</a>
+    </nav>
+  </header>
+
+<section class="login-section" style="min-height: 100vh; justify-content: center;" aria-label="Services">
+  <h2>Our Services</h2>
+  <div class="login-form">
+
+    <div class="product-card">
+      <div class="card-body">
+        <h3>Drone Repair</h3>
+        <p>Expert diagnostics and repair for all drone models. Fast turnaround, guaranteed work.</p>
+        <div class="price">From $49</div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="card-body">
+        <h3>Value Estimation</h3>
+        <p>Get an accurate market valuation for your drone before buying or selling.</p>
+        <div class="price">From $19</div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="card-body">
+        <h3>Training Lessons</h3>
+        <p>One-on-one flight instruction for beginners and advanced pilots. FAA prep available.</p>
+        <div class="price">From $79</div>
+      </div>
+    </div>
+
+    <p class="form-note"><a href="home.html">← Back to home</a></p>
+
+  </div>
+</section>
+
+
+<script>
+  const info = {
+    "Drone Repair":     "We service DJI, Autel, Skydio & more. Most repairs done in 3-5 days.",
+    "Value Estimation": "Written estimate based on model, condition, and current market data.",
+    "Training Lessons": "Beginner to Part 107 certification. In-person or remote available."
+  };
+
+  document.querySelectorAll(".product-card").forEach(card => {
+    const title = card.querySelector("h3").textContent;
+
+    const tip = document.createElement("p");
+    tip.textContent = info[title];
+    tip.style.fontSize = "0.58rem";
+    tip.style.color = "#d4ff00";
+    tip.style.marginTop = "0.4rem";
+    tip.style.display = "none";
+
+    card.querySelector(".card-body").appendChild(tip);
+
+    card.addEventListener("mouseenter", () => tip.style.display = "block");
+    card.addEventListener("mouseleave", () => tip.style.display = "none");
+  });
+</script>
+
+</body>
+</html>
